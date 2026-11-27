@@ -43,7 +43,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* hero */
 .hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;isolation:isolate}
-.hero::before{content:'';position:absolute;inset:0;background:url('hero.jpg') center/cover;z-index:-2}
+.hero::before{content:'';position:absolute;inset:0;background:url('hero.jpg') center/cover;z-index:-2;animation:heroZoom 26s ease-in-out infinite alternate;will-change:transform}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.92) 0%,rgba(20,12,6,.55) 45%,rgba(20,12,6,.35) 100%);z-index:-1}
 [dir="ltr"] .hero::after{background:linear-gradient(to top,rgba(20,12,6,.92) 0%,rgba(20,12,6,.55) 45%,rgba(20,12,6,.35) 100%)}
 .hero .wrap{padding:90px 22px}
@@ -177,6 +177,54 @@ footer a{color:var(--saffron)}
 .foot-bottom{border-top:1px solid rgba(250,245,236,.14);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.75rem}
 .credits{font-size:.7rem;color:#8f8271;line-height:1.9;max-width:640px}
 .credits a{color:#a89a85}
+
+/* language dropdown */
+.lang-sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.78rem;font-family:inherit;color:var(--ink);cursor:pointer}
+.nav .lang-sel{background:transparent}
+
+/* pattern strip (own palette) */
+.pattern-strip{height:30px;background:
+  repeating-linear-gradient(-45deg,rgba(36,26,18,.16) 0 5px,transparent 5px 11px),
+  repeating-linear-gradient(45deg,var(--terra) 0 18px,var(--saffron) 18px 36px,var(--cream2) 36px 44px,var(--olive) 44px 62px)}
+
+/* map */
+.map-box{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh-sm)}
+.map-title{font-family:inherit;font-size:1.1rem;margin-bottom:4px}
+.map-addr{color:var(--ink2);font-size:.9rem}
+.map-frame{border-radius:14px;overflow:hidden;margin:14px 0;aspect-ratio:16/9;background:var(--cream2)}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+.map-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dir-btn{display:inline-block;padding:11px 24px;font-size:.9rem}
+.map-note{font-size:.75rem;color:var(--ink2)}
+
+/* floating dock */
+.dock{position:fixed;bottom:14px;inset-inline-start:50%;transform:translateX(50%);z-index:60;display:flex;align-items:center;gap:6px;background:rgba(36,26,18,.93);backdrop-filter:blur(12px);border:1px solid rgba(217,161,59,.4);border-radius:999px;padding:7px;box-shadow:0 14px 34px rgba(20,12,6,.4);max-width:calc(100vw - 20px)}
+[dir="ltr"] .dock{transform:translateX(-50%)}
+.dock #dockLinks{display:flex;align-items:center;gap:2px}
+.dock a.dock-logo{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:1.35rem;font-weight:700;flex:none;border:2px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(0,0,0,.35);animation:dockPulse 3.4s ease-in-out infinite}
+#dockLinks a{color:#e8ddc8;font-size:.78rem;font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+#dockLinks a:hover{color:var(--saffron)}
+#dockLinks a.active{background:var(--terra);color:#fff}
+@keyframes dockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media(max-width:420px){#dockLinks a{padding:8px 8px;font-size:.72rem}}
+body{padding-bottom:88px}
+
+/* motion */
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-12px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.dish,.offer-card,.testi,.branch,.social-btn{transition:transform .3s ease,box-shadow .3s ease}
+.dish:hover,.offer-card:hover,.testi:hover,.branch:hover,.social-btn:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.dish-img{transition:transform .6s ease}
+.dish:hover .dish-img{transform:scale(1.05)}
+.gal-grid img{transition:transform .55s ease}
+.gal-grid img:hover{transform:scale(1.04)}
+.hero .wrap{transition:opacity .1s linear}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero::before,.dock-logo{animation:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -187,7 +235,7 @@ footer a{color:var(--saffron)}
   <div class="wrap">
     <a class="logo" href="#top">مَذاق<span>.</span></a>
     <nav id="navLinks"></nav>
-    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <select class="lang-sel" id="langSel" onchange="setLang(+this.value)" aria-label="Language"><option value="0">العربية</option><option value="1">English</option><option value="2">Français</option><option value="3">Deutsch</option><option value="4">Türkçe</option></select>
     <button class="wa-cta" onclick="orderGeneral()" id="navCta">اطلب واتساب</button>
   </div>
 </header>
@@ -204,6 +252,8 @@ footer a{color:var(--saffron)}
     <div class="hero-meta" id="heroMeta"></div>
   </div>
 </section>
+
+<div class="pattern-strip" aria-hidden="true"></div>
 
 <section class="offers" id="offers">
   <div class="wrap">
@@ -251,6 +301,15 @@ footer a{color:var(--saffron)}
     <h2 id="branchTitle">قريبين منك</h2>
     <p class="sec-sub" id="branchSub">فرعين في المنصورة — وقريب فرع تالت. مواعيد العمل يومياً من 8 الصبح لـ 2 بالليل.</p>
     <div class="branch-grid" id="branchGrid"></div>
+    <div class="map-box">
+      <h3 id="mapTitle" class="map-title"></h3>
+      <p class="map-addr" id="mapAddr"></p>
+      <div class="map-frame"><iframe id="mapIframe" title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="map-foot">
+        <a class="btn-main dir-btn" id="dirBtn" target="_blank" rel="noopener"></a>
+        <span class="map-note" id="mapNote"></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -301,6 +360,8 @@ footer a{color:var(--saffron)}
   </div>
 </section>
 
+<div class="pattern-strip" aria-hidden="true"></div>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -327,86 +388,23 @@ footer a{color:var(--saffron)}
   </div>
 </footer>
 
+<nav class="dock" aria-label="sections">
+  <a class="dock-logo" href="#top" aria-label="top">م</a>
+  <div id="dockLinks"></div>
+</nav>
+
+
 <script>
-const WA_NUMBER='201000000000'; // placeholder — client's real WhatsApp number goes here
-const T={
-  nav:[['menu','المنيو','Menu'],['offers','العروض','Offers'],['gallery','المعرض','Gallery'],['testimonials','الآراء','Reviews'],['branches','الفروع','Branches'],['contact','تواصل','Contact'],['about','من نحن','About']],
-  cta:['اطلب واتساب','Order on WhatsApp'],
-  heroBadge:['فرن بلدي · طازة يومياً','Wood-fired · Fresh daily'],
-  heroTitle:['أكل شرقي أصيل، على أصوله','Honest oriental food, the old way'],
-  heroSub:['من أول المناقيش الصبح لآخر الشاي بالنعناع بالليل. كل حاجة بتتعمل طازة يومياً في فرننا، وتوصلك لحد البيت بزرار واحد.','From morning manakish to late-night mint tea. Everything baked fresh daily in our oven, delivered to your door with one tap.'],
-  heroCta1:['شوف المنيو','See the menu'],heroCta2:['أقرب فرع ليك','Nearest branch'],
-  heroMeta:[['4.9','تقييم العملاء (تجريبي)','Customer rating (sample)'],['45 دقيقة','متوسط التوصيل','Average delivery'],['يومياً 8ص - 2م','مواعيد العمل','Open daily 8am - 2am']],
-  offersEyebrow:['العروض','Offers'],offersTitle:['عروض الأسبوع','This week\u2019s deals'],
-  offersSub:['عروض بتتجدد كل أسبوع — اسأل على أحدث عرض في الواتساب.','Deals refresh weekly — ask on WhatsApp for the latest.'],
-  menuEyebrow:['المنيو','The menu'],menuTitle:['إيه اللي نفسك فيه النهاردة؟','What are you craving today?'],
-  menuSub:['اختار الصنف واضغط زرار الواتساب — الطلب بيوصلنا جاهز باسم الصنف والفرع اللي تحدده.','Pick a dish, tap the WhatsApp button — your order reaches us ready with the dish name and your branch.'],
-  adminLink:['إدارة المنيو (تجريبي)','Manage menu (demo)'],
-  galEyebrow:['من المطبخ','From the kitchen'],galTitle:['صور من عندنا','A look inside'],
-  galSub:['الفرن، العجين، والشغل اليومي — كله بيتعمل قدامك.','The oven, the dough, the daily work — all done in front of you.'],
-  testiEyebrow:['آراء العملاء','Reviews'],testiTitle:['الناس بتقول إيه؟','What people say'],
-  testiSub:['آراء تجريبية لأغراض العرض فقط.','Sample reviews for demonstration only.'],
-  branchEyebrow:['الفروع','Branches'],branchTitle:['قريبين منك','Close to you'],
-  branchSub:['فرعين في المنصورة — وقريب فرع تالت. مواعيد العمل يومياً من 8 الصبح لـ 2 بالليل.','Two branches in Mansoura, a third on the way. Open daily 8am to 2am.'],
-  aboutEyebrow:['حكايتنا','Our story'],aboutTitle:['فرن واحد وعيلة كاملة','One oven, one family'],
-  aboutP1:['بدأنا بفرن بلدي صغير ووصفات من دفتر الوالدة. النهاردة بنعجن كل صبح، وبنستخدم زيت زيتون بكر وسمنة بلدي، وما عندناش حاجة اسمها "من إمبارح".','We started with one small clay oven and recipes from our mother\u2019s notebook. We knead every morning, use virgin olive oil and village ghee, and nothing here is ever "from yesterday".'],
-  aboutP2:['المنيو عندنا قصير عن قصد: حاجات قليلة، متعملة صح. ولو عندك مناسبة، بنجهز طلبيات كبيرة بترتيب مسبق.','Our menu is short on purpose: a few things, done right. For events, we prepare large orders by arrangement.'],
-  stat1:['صنف في المنيو','menu items'],stat2:['فرع في المنصورة','branches in Mansoura'],stat3:['متوسط التوصيل','average delivery'],
-  adminTitle:['إدارة المنيو (وضع تجريبي)','Menu manager (demo mode)'],
-  adminNote:['عدّل الأصناف والأسعار من هنا — التعديل بيتحفظ في المتصفح فقط (localStorage) لأغراض العرض. في النسخة الحقيقية بيتربط بقاعدة بيانات.','Edit dishes and prices here — changes save to this browser only (localStorage) for the demo. The real version connects to a database.'],
-  addBtn:['أضف صنف','Add dish'],resetBtn:['↺ استرجاع المنيو الأصلي','↺ Restore original menu'],
-  footAbout:['أكل شرقي أصيل في قلب المنصورة. مناقيش، مشويات، وحلويات شرقية — كلها طازة يومياً.','Honest oriental food in the heart of Mansoura. Manakish, grills and oriental sweets, fresh daily.'],
-  footSample:['موقع تجريبي لعرض الأعمال — ليس مطعماً حقيقياً.','Demo portfolio site — not a real restaurant.'],
-  footLinksTitle:['روابط سريعة','Quick links'],footContactTitle:['كلمنا','Contact'],
-  footHours:['يومياً 8:00 ص — 2:00 م','Daily 8:00 AM — 2:00 AM'],
-  copyright:['© 2026 مَذاق — مشروع تجريبي','© 2026 Mazaq — demo project'],
-  footMade:['صُمم وبرُمج كعينة عمل','Designed and built as a work sample'],
-  orderBtn:['اطلب واتساب','Order'],mapLink:['افتح في الخريطة','Open in Maps'],
-  contactEyebrow:['تواصل معنا','Contact us'],contactTitle:['كلمنا أينما كنت','Reach us anywhere'],
-  contactSub:['اطلب أو اسأل من أي قناة — الرد خلال دقائق في مواعيد العمل.','Order or ask on any channel — we reply within minutes during opening hours.'],
-  socialNote:['روابط وأرقام تجريبية لأغراض العرض فقط.','Placeholder links and numbers for demonstration only.'],
-  sampleChip:['تقييم تجريبي','Sample review'],offerTag:['عرض','Deal'],
-  orderMsg:['مرحباً، حابب أطلب: ','Hello, I would like to order: '],
-  generalMsg:['مرحباً، عندي استفسار عن الطلب','Hello, I have a question about ordering'],
-  egp:['جنيه','EGP'],from:['من','from']
-};
-const CATS=[
-  {id:'bakery',ar:'مناقيش ومخبوزات',en:'Manakish & Bakery'},
-  {id:'breakfast',ar:'فطار شرقي',en:'Oriental Breakfast'},
-  {id:'grills',ar:'مشويات',en:'Grills'},
-  {id:'sweets',ar:'حلويات شرقية',en:'Oriental Sweets'},
-  {id:'drinks',ar:'مشروبات',en:'Drinks'}
-];
-const DEFAULT_MENU=[
-  {cat:'bakery',img:'zaatar.jpg',ar:'مناقيش زعتر بلدي',en:'Zaatar Manoushe',desc_ar:'عجينة فرن على الصاج، زعتر وزيت زيتون بكر',desc_en:'Stone-oven flatbread, wild zaatar and virgin olive oil',price:35},
-  {cat:'bakery',img:'cheese.jpg',ar:'مناقيش جبنة عكاوي',en:'Akkawi Cheese Manoushe',desc_ar:'جبنة عكاوي ذايبة على عجينة طازة',desc_en:'Melted Akkawi cheese on fresh oven dough',price:55},
-  {cat:'bakery',img:'meat-pie.jpg',ar:'لحمة بالسجق',en:'Spiced Meat & Sujuk Pie',desc_ar:'لحمة بلدي وسجق بلدي على الصاج',desc_en:'Local minced meat and village sujuk on the saj',price:75},
-  {cat:'breakfast',img:'falafel.jpg',ar:'طعمية مصرية',en:'Egyptian Falafel',desc_ar:'فول وخضرة متقلية على الطازة مع طحينة',desc_en:'Crispy fava-bean falafel with tahini',price:45},
-  {cat:'breakfast',img:'hummus.jpg',ar:'حمص بالطحينة',en:'Hummus with Tahini',desc_ar:'حمص مهروس حريري بزيت الزيتون والطحينة',desc_en:'Silky hummus with olive oil and tahini',price:50},
-  {cat:'grills',img:'shawarma-mix.jpg',ar:'شاورما لحمة',en:'Beef Shawarma',desc_ar:'شاورما لحمة متبلة على السيخ مع عيش صاج',desc_en:'Marinated beef shawarma wrapped in saj bread',price:95},
-  {cat:'grills',img:'kofta.jpg',ar:'كفتة مشوية',en:'Grilled Kofta',desc_ar:'كفتة بلدي على الفحم مع أرز وسلطة',desc_en:'Charcoal-grilled kofta with rice and salad',price:120},
-  {cat:'sweets',img:'knafeh.jpg',ar:'كنافة بالمكسرات',en:'Knafeh with Nuts',desc_ar:'كنافة ناعمة بجبنة عكاوي وشربات خفيف',desc_en:'Soft knafeh with Akkawi cheese and light syrup',price:60},
-  {cat:'sweets',img:'maamul-baklava.jpg',ar:'معمول وبقلاوة',en:'Maamoul & Baklava',desc_ar:'معمول بالتمر وبقلاوة بالفستق',desc_en:'Date maamoul and pistachio baklava',price:85},
-  {cat:'sweets',img:'om-ali.jpg',ar:'أم علي بالمكسرات',en:'Om Ali with Nuts',desc_ar:'أم علي سخنة باللبن والمكسرات المشكلة',desc_en:'Warm Om Ali with milk and mixed nuts',price:55},
-  {cat:'sweets',img:'baklava.jpg',ar:'بقلاوة بالآيس كريم',en:'Baklava à la Mode',desc_ar:'بقلاوة مقرمشة مع آيس كريم فانيليا',desc_en:'Crisp baklava with vanilla ice cream',price:70},
-  {cat:'drinks',img:'mint-tea.jpg',ar:'شاي بالنعناع',en:'Mint Tea',desc_ar:'شاي مغربي بالنعناع الطازة',desc_en:'Moroccan-style tea with fresh mint',price:20},
-  {cat:'drinks',img:'turkish-coffee.jpg',ar:'قهوة تركي',en:'Turkish Coffee',desc_ar:'قهوة على الرمل، سادة أو مظبوطة',desc_en:'Sand-brewed coffee, plain or sweetened',price:25},
-  {cat:'drinks',img:'orange-juice.jpg',ar:'عصير برتقال طازة',en:'Fresh Orange Juice',desc_ar:'برتقال بلدي متعصر وقت الطلب',desc_en:'Local oranges squeezed to order',price:35}
-];
-const OFFERS=[
-  {ar:'بوكس العيلة',en:'Family Box',desc_ar:'4 مناقيش مشكلة + طعمية + حمص + 4 مشروبات',desc_en:'4 mixed manakish + falafel + hummus + 4 drinks',price:280,old:355},
-  {ar:'فطار الاتنين',en:'Monday Breakfast',desc_ar:'طعمية + حمص + عيش بلدي + شاي بالنعناع',desc_en:'Falafel + hummus + baladi bread + mint tea',price:75,old:95},
-  {ar:'جمعة المشويات',en:'Grill Friday',desc_ar:'كفتة + شاورما + سلطتين + أرز — يكفي 3 أفراد',desc_en:'Kofta + shawarma + two salads + rice, feeds 3',price:320,old:415}
-];
-const TESTIMONIALS=[
-  {ar:'المناقيش طعمها زي بتاعة زمان بالظبط، والعجينة بجد بتتعمل قدامك. طلبت توصيل أكتر من مرة وكل مرة بيوصل سخن.',en:'The manakish taste exactly like the old days, and you can watch the dough being made. Ordered delivery more than once, always arrives hot.',name_ar:'محمود س.',name_en:'Mahmoud S.'},
-  {ar:'الكنافة عندهم من أحلى اللي كُلته في المنصورة. المكان نضيف والتعامل محترم.',en:'Their knafeh is among the best I have had in Mansoura. Clean place, respectful service.',name_ar:'منى ع.',name_en:'Mona A.'},
-  {ar:'جربت بوكس العيلة في تجربة، والكمية كفاية فعلاً وكله طازة. هتكرر تاني الأسبوع الجاي.',en:'Tried the Family Box once; the quantity really is enough and everything is fresh. Ordering again next week.',name_ar:'أحمد ر.',name_en:'Ahmed R.'}
-];
-const BRANCHES=[
-  {name_ar:'فرع الجمهورية',name_en:'Gameeya Branch',addr_ar:'شارع الجمهورية، أمام محطة المترو',addr_en:'Gameeya St., Mansoura',hours_ar:'يومياً 8:00 ص — 2:00 م',hours_en:'Daily 8:00 AM — 2:00 AM',map:'https://maps.google.com/?q=Mansoura+Gameeya+Street'},
-  {name_ar:'فرع توريل',name_en:'Toreel Branch',addr_ar:'شارع الترعة، حي توريل',addr_en:'Toreel district, Mansoura',hours_ar:'يومياً 9:00 ص — 1:00 م',hours_en:'Daily 9:00 AM — 1:00 AM',map:'https://maps.google.com/?q=Mansoura+Toreel'}
-];
+const WA_NUMBER='201000000000';
+const LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch'],['tr','Türkçe']];
+const T={"cta":["اطلب واتساب","Order on WhatsApp","Commander sur WhatsApp","Per WhatsApp bestellen","WhatsApp'tan sipariş"],"heroBadge":["فرن بلدي · طازة يومياً","Wood-fired · Fresh daily","Four traditionnel · Frais chaque jour","Steinofen · Täglich frisch","Taş fırın · Her gün taze"],"heroTitle":["أكل شرقي أصيل، على أصوله","Honest oriental food, the old way","Une cuisine orientale authentique, à l'ancienne","Ehrliche orientalische Küche, wie früher","Eski usul, gerçek doğu mutfağı"],"heroSub":["من أول المناقيش الصبح لآخر الشاي بالنعناع بالليل. كل حاجة بتتعمل طازة يومياً في فرننا، وتوصلك لحد البيت بزرار واحد.","From morning manakish to late-night mint tea. Everything baked fresh daily in our oven, delivered to your door with one tap.","Des manakish du matin au thé à la menthe du soir. Tout est préparé frais chaque jour dans notre four et livré chez vous en un clic.","Von morgendlichem Manakish bis zum Minztee am Abend. Alles wird täglich frisch in unserem Ofen gebacken und mit einem Klick zu Ihnen geliefert.","Sabah manakişinden gece nane çayına kadar. Her şey fırınımızda her gün taze yapılır ve tek dokunuşla kapınıza gelir."],"heroCta1":["شوف المنيو","See the menu","Voir le menu","Menü ansehen","Menüyü gör"],"heroCta2":["أقرب فرع ليك","Nearest branch","Agence la plus proche","Nächste Filiale","En yakın şube"],"offersEyebrow":["العروض","Offers","Offres","Angebote","Fırsatlar"],"offersTitle":["عروض الأسبوع","This week’s deals","Les offres de la semaine","Angebote der Woche","Haftanın fırsatları"],"offersSub":["عروض بتتجدد كل أسبوع — اسأل على أحدث عرض في الواتساب.","Deals refresh weekly — ask on WhatsApp for the latest.","Les offres changent chaque semaine — demandez la dernière sur WhatsApp.","Angebote wechseln wöchentlich — fragen Sie per WhatsApp nach dem neuesten.","Fırsatlar her hafta yenilenir — en güncelini WhatsApp’tan sorun."],"menuEyebrow":["المنيو","The menu","La carte","Die Speisekarte","Menü"],"menuTitle":["إيه اللي نفسك فيه النهاردة؟","What are you craving today?","Qu'est-ce qui vous tente aujourd'hui ?","Worauf haben Sie heute Lust?","Bugün ne canınız çekiyor?"],"menuSub":["اختار الصنف واضغط زرار الواتساب — الطلب بيوصلنا جاهز باسم الصنف والفرع اللي تحدده.","Pick a dish, tap the WhatsApp button — your order reaches us ready with the dish name and your branch.","Choisissez un plat, appuyez sur le bouton WhatsApp — votre commande nous arrive avec le nom du plat et votre agence.","Wählen Sie ein Gericht, tippen Sie auf den WhatsApp-Button — Ihre Bestellung kommt fertig mit Gerichtsname und Filiale bei uns an.","Bir yemek seçin, WhatsApp düğmesine dokunun — siparişiniz yemek adı ve şubenizle bize hazır ulaşsın."],"adminLink":["إدارة المنيو (تجريبي)","Manage menu (demo)","Gérer la carte (démo)","Menü verwalten (Demo)","Menüyü yönet (demo)"],"galEyebrow":["من المطبخ","From the kitchen","Depuis la cuisine","Aus der Küche","Mutfaktan"],"galTitle":["صور من عندنا","A look inside","Un aperçu","Ein Einblick","İçeriden kareler"],"galSub":["الفرن، العجين، والشغل اليومي — كله بيتعمل قدامك.","The oven, the dough, the daily work — all done in front of you.","Le four, la pâte, le travail quotidien — tout est fait devant vous.","Der Ofen, der Teig, die tägliche Arbeit — alles vor Ihren Augen.","Fırın, hamur, günlük emek — hepsi gözünüzün önünde yapılır."],"testiEyebrow":["آراء العملاء","Reviews","Avis","Bewertungen","Yorumlar"],"testiTitle":["الناس بتقول إيه؟","What people say","Ce que disent les gens","Was die Leute sagen","İnsanlar ne diyor?"],"testiSub":["آراء تجريبية لأغراض العرض فقط.","Sample reviews for demonstration only.","Avis d'exemple, à titre de démonstration uniquement.","Beispielbewertungen, nur zur Veranschaulichung.","Yalnızca tanıtım amaçlı örnek yorumlar."],"branchEyebrow":["الفروع","Branches","Agences","Filialen","Şubeler"],"branchTitle":["قريبين منك","Close to you","Près de chez vous","In Ihrer Nähe","Size yakınız"],"branchSub":["فرعين في المنصورة — وقريب فرع تالت. مواعيد العمل يومياً من 8 الصبح لـ 2 بالليل.","Two branches in Mansoura, a third on the way. Open daily 8am to 2am.","Deux agences à Mansoura, une troisième en route. Ouvert tous les jours de 8h à 2h.","Zwei Filialen in Mansoura, eine dritte folgt. Täglich 8 bis 2 Uhr geöffnet.","Mansura’da iki şube, üçüncüsü yolda. Her gün 08.00 - 02.00 açık."],"contactEyebrow":["تواصل معنا","Contact us","Contactez-nous","Kontakt","Bize ulaşın"],"contactTitle":["كلمنا أينما كنت","Reach us anywhere","Contactez-nous partout","Erreichen Sie uns überall","Nerede olursanız olun bize ulaşın"],"contactSub":["اطلب أو اسأل من أي قناة — الرد خلال دقائق في مواعيد العمل.","Order or ask on any channel — we reply within minutes during opening hours.","Commandez ou posez vos questions sur n'importe quel canal — réponse en quelques minutes pendant les horaires d'ouverture.","Bestellen oder fragen Sie über jeden Kanal — wir antworten während der Öffnungszeiten in Minuten.","Herhangi bir kanaldan sipariş verin veya sorun — çalışma saatlerinde dakikalar içinde yanıt veririz."],"socialNote":["روابط وأرقام تجريبية لأغراض العرض فقط.","Placeholder links and numbers for demonstration only.","Liens et numéros fictifs, à titre de démonstration uniquement.","Platzhalter-Links und -Nummern, nur zur Veranschaulichung.","Yalnızca tanıtım amaçlı örnek bağlantı ve numaralar."],"aboutEyebrow":["حكايتنا","Our story","Notre histoire","Unsere Geschichte","Hikâyemiz"],"aboutTitle":["فرن واحد وعيلة كاملة","One oven, one family","Un four, une famille","Ein Ofen, eine Familie","Tek fırın, bir aile"],"aboutP1":["بدأنا بفرن بلدي صغير ووصفات من دفتر الوالدة. النهاردة بنعجن كل صبح، وبنستخدم زيت زيتون بكر وسمنة بلدي، وما عندناش حاجة اسمها \"من إمبارح\".","We started with one small clay oven and recipes from our mother’s notebook. We knead every morning, use virgin olive oil and village ghee, and nothing here is ever \"from yesterday\".","Nous avons commencé avec un petit four en terre et les recettes du carnet de notre mère. Nous pétrissons chaque matin, utilisons de l'huile d'olive vierge et du ghee du village, et rien ici n'est « d'hier ».","Wir begannen mit einem kleinen Lehmofen und Rezepten aus dem Notizbuch unserer Mutter. Wir kneten jeden Morgen, verwenden natives Olivenöl und Dorf-Ghee, und nichts hier ist \"von gestern\".","Küçük bir taş fırın ve annemizin defterindeki tariflerle başladık. Her sabah yoğurur, sızma zeytinyağı ve köy tereyağı kullanırız; burada \"dünden kalma\" diye bir şey yoktur."],"aboutP2":["المنيو عندنا قصير عن قصد: حاجات قليلة، متعملة صح. ولو عندك مناسبة، بنجهز طلبيات كبيرة بترتيب مسبق.","Our menu is short on purpose: a few things, done right. For events, we prepare large orders by arrangement.","Notre carte est courte à dessein : peu de plats, bien faits. Pour vos événements, nous préparons de grandes commandes sur arrangement.","Unsere Karte ist absichtlich kurz: wenige Gerichte, richtig gemacht. Für Veranstaltungen bereiten wir große Bestellungen nach Absprache vor.","Menümüz bilerek kısa: az şey, doğru yapılır. Etkinlikleriniz için önceden anlaşarak büyük siparişler hazırlarız."],"stat1":["صنف في المنيو","menu items","plats à la carte","Gerichte auf der Karte","menüde ürün"],"stat2":["فرع في المنصورة","branches in Mansoura","agences à Mansoura","Filialen in Mansoura","Mansura’da şube"],"stat3":["متوسط التوصيل","average delivery","livraison moyenne","Ø Lieferzeit","ortalama teslimat"],"adminTitle":["إدارة المنيو (وضع تجريبي)","Menu manager (demo mode)","Gestion de la carte (mode démo)","Menüverwaltung (Demo-Modus)","Menü yönetimi (demo modu)"],"adminNote":["عدّل الأصناف والأسعار من هنا — التعديل بيتحفظ في المتصفح فقط (localStorage) لأغراض العرض. في النسخة الحقيقية بيتربط بقاعدة بيانات.","Edit dishes and prices here — changes save to this browser only (localStorage) for the demo. The real version connects to a database.","Modifiez plats et prix ici — les changements sont enregistrés uniquement dans ce navigateur (localStorage) pour la démo. La vraie version se connecte à une base de données.","Bearbeiten Sie hier Gerichte und Preise — Änderungen werden für die Demo nur in diesem Browser gespeichert (localStorage). Die echte Version verbindet sich mit einer Datenbank.","Buradan yemekleri ve fiyatları düzenleyin — değişiklikler demo için yalnızca bu tarayıcıya kaydedilir (localStorage). Gerçek sürüm bir veritabanına bağlanır."],"addBtn":["أضف صنف","Add dish","Ajouter un plat","Gericht hinzufügen","Yemek ekle"],"resetBtn":["↺ استرجاع المنيو الأصلي","↺ Restore original menu","↺ Restaurer la carte originale","↺ Originalmenü wiederherstellen","↺ Orijinal menüyü geri yükle"],"footAbout":["أكل شرقي أصيل في قلب المنصورة. مناقيش، مشويات، وحلويات شرقية — كلها طازة يومياً.","Honest oriental food in the heart of Mansoura. Manakish, grills and oriental sweets, fresh daily.","Une cuisine orientale authentique au cœur de Mansoura. Manakish, grillades et douceurs orientales, fraîches chaque jour.","Ehrliche orientalische Küche im Herzen von Mansoura. Manakish, Grillgerichte und orientalische Süßigkeiten, täglich frisch.","Mansura’nın kalbinde gerçek doğu mutfağı. Manakish, ızgaralar ve doğu tatlıları, her gün taze."],"footSample":["موقع تجريبي لعرض الأعمال — ليس مطعماً حقيقياً.","Demo portfolio site — not a real restaurant.","Site de démonstration — pas un vrai restaurant.","Demo-Portfolio-Website — kein echtes Restaurant.","Tanıtım amaçlı örnek site — gerçek bir restoran değildir."],"footLinksTitle":["روابط سريعة","Quick links","Liens rapides","Schnelllinks","Hızlı bağlantılar"],"footContactTitle":["كلمنا","Contact","Contact","Kontakt","İletişim"],"footHours":["يومياً 8:00 ص — 2:00 م","Daily 8:00 AM — 2:00 AM","Tous les jours 8h00 — 2h00","Täglich 8:00 — 2:00 Uhr","Her gün 08:00 — 02:00"],"copyright":["© 2026 مَذاق — مشروع تجريبي","© 2026 Mazaq — demo project","© 2026 Mazaq — projet de démonstration","© 2026 Mazaq — Demoprojekt","© 2026 Mazaq — örnek proje"],"footMade":["صُمم وبرُمج كعينة عمل","Designed and built as a work sample","Conçu et développé comme échantillon de travail","Als Arbeitsprobe gestaltet und programmiert","İş örneği olarak tasarlanıp kodlanmıştır"],"orderBtn":["اطلب واتساب","Order","Commander","Bestellen","Sipariş ver"],"mapLink":["افتح في الخريطة","Open in Maps","Ouvrir dans Maps","In Karten öffnen","Haritalar’da aç"],"sampleChip":["تقييم تجريبي","Sample review","Avis exemple","Beispielbewertung","Örnek yorum"],"offerTag":["عرض","Deal","Offre","Angebot","Fırsat"],"orderMsg":["مرحباً، حابب أطلب: ","Hello, I would like to order: ","Bonjour, je voudrais commander : ","Hallo, ich möchte bestellen: ","Merhaba, sipariş vermek istiyorum: "],"generalMsg":["مرحباً، عندي استفسار عن الطلب","Hello, I have a question about ordering","Bonjour, j'ai une question sur une commande","Hallo, ich habe eine Frage zur Bestellung","Merhaba, sipariş hakkında bir sorum var"],"egp":["جنيه","EGP","EGP","EGP","EGP"],"lblAddress":["العنوان","Address","Adresse","Adresse","Adres"],"lblHours":["المواعيد","Hours","Horaires","Öffnungszeiten","Saatler"],"lblDelivery":["التوصيل","Delivery","Livraison","Lieferung","Teslimat"],"deliveryText":["توصيل داخل المنصورة خلال 45 دقيقة","Within 45 min inside Mansoura","En 45 min à Mansoura","In 45 Min. in Mansoura","Mansura içinde 45 dk içinde"],"mapTitle":["موقعنا على الخريطة","Find us on the map","Trouvez-nous sur la carte","Finden Sie uns auf der Karte","Bizi haritada bulun"],"mapAddr":["شارع الجمهورية، المنصورة — العنوان الرئيسي (تجريبي)","Gameeya Street, Mansoura — main address (sample)","Rue Gameeya, Mansoura — adresse principale (exemple)","Gameeya-Str., Mansoura — Hauptadresse (Beispiel)","Gameeya Cad., Mansura — ana adres (örnek)"],"mapNote":["العنوان والخريطة لأغراض العرض فقط.","Address and map are for demonstration only.","Adresse et carte à titre de démonstration uniquement.","Adresse und Karte dienen nur der Veranschaulichung.","Adres ve harita yalnızca tanıtım amaçlıdır."],"dirBtn":["احصل على الاتجاهات","Get directions","Itinéraire","Route planen","Yol tarifi al"]};
+const NAV=[["menu","المنيو","Menu","La carte","Speisekarte","Menü"],["offers","العروض","Offers","Offres","Angebote","Fırsatlar"],["gallery","المعرض","Gallery","Galerie","Galerie","Galeri"],["testimonials","الآراء","Reviews","Avis","Bewertungen","Yorumlar"],["branches","الفروع","Branches","Agences","Filialen","Şubeler"],["contact","تواصل","Contact","Contact","Kontakt","İletişim"],["about","من نحن","About","À propos","Über uns","Hakkımızda"]];
+const HEROMETA=[["4.9","تقييم العملاء (تجريبي)","Customer rating (sample)","Note clients (exemple)","Kundenbewertung (Beispiel)","Müşteri puanı (örnek)"],["45","دقيقة — متوسط التوصيل","min — average delivery","min — livraison moyenne","Min. — Ø Lieferzeit","dk — ortalama teslimat"],["8-2","يومياً 8ص - 2م","Daily 8am - 2am","Tous les jours 8h - 2h","Täglich 8 - 2 Uhr","Her gün 08.00 - 02.00"]];
+const CATS=[{"id":"bakery","n":["مناقيش ومخبوزات","Manakish & Bakery","Manakish et boulangerie","Manakish & Bäckerei","Manakish ve Fırın"]},{"id":"breakfast","n":["فطار شرقي","Oriental Breakfast","Petit-déjeuner oriental","Orientalisches Frühstück","Doğu Kahvaltısı"]},{"id":"grills","n":["مشويات","Grills","Grillades","Grillgerichte","Izgaralar"]},{"id":"sweets","n":["حلويات شرقية","Oriental Sweets","Douceurs orientales","Orientalische Süßigkeiten","Doğu Tatlıları"]},{"id":"drinks","n":["مشروبات","Drinks","Boissons","Getränke","İçecekler"]}];
+const DEFAULT_MENU=[{"cat":"bakery","img":"zaatar.jpg","n":["مناقيش زعتر بلدي","Zaatar Manoushe","Manakish au zaatar","Zaatar-Manakish","Zaatarlı Manakish"],"d":["عجينة فرن على الصاج، زعتر وزيت زيتون بكر","Stone-oven flatbread, wild zaatar and virgin olive oil","Pain cuit au four, zaatar sauvage et huile d'olive vierge","Steinofen-Fladenbrot, wilder Zaatar und natives Olivenöl","Taş fırın hamuru, yabani zaatar ve sızma zeytinyağı"],"price":35},{"cat":"bakery","img":"cheese.jpg","n":["مناقيش جبنة عكاوي","Akkawi Cheese Manoushe","Manakish au fromage Akkawi","Akkawi-Käse-Manakish","Akkawi Peynirli Manakish"],"d":["جبنة عكاوي ذايبة على عجينة طازة","Melted Akkawi cheese on fresh oven dough","Fromage Akkawi fondu sur pâte fraîche","Geschmolzener Akkawi-Käse auf frischem Ofenteig","Taze fırın hamuru üzerinde eriyen Akkawi peyniri"],"price":55},{"cat":"bakery","img":"meat-pie.jpg","n":["لحمة بالسجق","Spiced Meat & Sujuk Pie","Pain à la viande et sujuk","Hackfleisch-Sujuk-Brot","Kıymalı Sucuklu Pide"],"d":["لحمة بلدي وسجق بلدي على الصاج","Local minced meat and village sujuk on the saj","Viande hachée locale et sujuk fermier sur saj","Lokales Hackfleisch und Dorf-Sujuk vom Saj","Sacta yerel kıyma ve köy sucuğu"],"price":75},{"cat":"breakfast","img":"falafel.jpg","n":["طعمية مصرية","Egyptian Falafel","Falafel égyptien","Ägyptische Falafel","Mısır Falafeli"],"d":["فول وخضرة متقلية على الطازة مع طحينة","Crispy fava-bean falafel with tahini","Falafel de fèves croustillant à la tahini","Knusprige Falafel aus Ackerbohnen mit Tahini","Tahin ile çıtır bakla falafeli"],"price":45},{"cat":"breakfast","img":"hummus.jpg","n":["حمص بالطحينة","Hummus with Tahini","Houmous à la tahini","Hummus mit Tahini","Tahinli Humus"],"d":["حمص مهروس حريري بزيت الزيتون والطحينة","Silky hummus with olive oil and tahini","Houmous onctueux à l'huile d'olive et tahini","Cremiger Hummus mit Olivenöl und Tahini","Zeytinyağlı ve tahinli ipeksi humus"],"price":50},{"cat":"grills","img":"shawarma-mix.jpg","n":["شاورما لحمة","Beef Shawarma","Shawarma de bœuf","Rindfleisch-Schawarma","Dana Şavurma"],"d":["شاورما لحمة متبلة على السيخ مع عيش صاج","Marinated beef shawarma wrapped in saj bread","Shawarma de bœuf mariné dans du pain saj","Mariniertes Rindfleisch-Schawarma im Saj-Brot","Saj ekmeğine sarılmış marine dana şavurma"],"price":95},{"cat":"grills","img":"kofta.jpg","n":["كفتة مشوية","Grilled Kofta","Kofta grillé","Gegrillte Kofta","Izgara Köfte"],"d":["كفتة بلدي على الفحم مع أرز وسلطة","Charcoal-grilled kofta with rice and salad","Kofta au charbon avec riz et salade","Köftegrillt über Holzkohle, mit Reis und Salat","Kömür ateşinde köfte, pilav ve salata ile"],"price":120},{"cat":"sweets","img":"knafeh.jpg","n":["كنافة بالمكسرات","Knafeh with Nuts","Knafeh aux noix","Knafeh mit Nüssen","Fıstıklı Künefe"],"d":["كنافة ناعمة بجبنة عكاوي وشربات خفيف","Soft knafeh with Akkawi cheese and light syrup","Knafeh moelleux au fromage Akkawi, sirop léger","Weicher Knafeh mit Akkawi-Käse und leichtem Sirup","Akkawi peyniri ve hafif şerbetli yumuşak künefe"],"price":60},{"cat":"sweets","img":"maamul-baklava.jpg","n":["معمول وبقلاوة","Maamoul & Baklava","Maamoul et baklava","Maamoul & Baklava","Mamul ve Baklava"],"d":["معمول بالتمر وبقلاوة بالفستق","Date maamoul and pistachio baklava","Maamoul aux dattes et baklava aux pistaches","Dattel-Maamoul und Pistazien-Baklava","Hurmalı mamul ve Antep fıstıklı baklava"],"price":85},{"cat":"sweets","img":"om-ali.jpg","n":["أم علي بالمكسرات","Om Ali with Nuts","Om Ali aux noix","Om Ali mit Nüssen","Yemişli Om Ali"],"d":["أم علي سخنة باللبن والمكسرات المشكلة","Warm Om Ali with milk and mixed nuts","Om Ali chaud au lait et noix mélangées","Warmer Om Ali mit Milch und Nussmischung","Sütlü ve karışık yemişli sıcak Om Ali"],"price":55},{"cat":"sweets","img":"baklava.jpg","n":["بقلاوة بالآيس كريم","Baklava à la Mode","Baklava à la glace","Baklava mit Eis","Dondurmalı Baklava"],"d":["بقلاوة مقرمشة مع آيس كريم فانيليا","Crisp baklava with vanilla ice cream","Baklava croustillant à la glace vanille","Knuspriges Baklava mit Vanilleeis","Vanilyalı dondurma ile çıtır baklava"],"price":70},{"cat":"drinks","img":"mint-tea.jpg","n":["شاي بالنعناع","Mint Tea","Thé à la menthe","Minztee","Nane Çayı"],"d":["شاي مغربي بالنعناع الطازة","Moroccan-style tea with fresh mint","Thé marocain à la menthe fraîche","Marokkanischer Tee mit frischer Minze","Taze naneli Fas usulü çay"],"price":20},{"cat":"drinks","img":"turkish-coffee.jpg","n":["قهوة تركي","Turkish Coffee","Café turc","Türkischer Kaffee","Türk Kahvesi"],"d":["قهوة على الرمل، سادة أو مظبوطة","Sand-brewed coffee, plain or sweetened","Café infusé sur sable, nature ou sucré","Auf Sand gebrühter Kaffee, pur oder gesüßt","Kumda pişmiş, sade veya şekerli kahve"],"price":25},{"cat":"drinks","img":"orange-juice.jpg","n":["عصير برتقال طازة","Fresh Orange Juice","Jus d'orange frais","Frischer Orangensaft","Taze Portakal Suyu"],"d":["برتقال بلدي متعصر وقت الطلب","Local oranges squeezed to order","Oranges locales pressées à la commande","Lokale Orangen, frisch gepresst","Sipariş üzerine sıkılan yerli portakal"],"price":35}];
+const OFFERS=[{"n":["بوكس العيلة","Family Box","Box Famille","Familien-Box","Aile Kutusu"],"d":["4 مناقيش مشكلة + طعمية + حمص + 4 مشروبات","4 mixed manakish + falafel + hummus + 4 drinks","4 manakish assortis + falafel + houmous + 4 boissons","4 gemischte Manakish + Falafel + Hummus + 4 Getränke","4 karışık manakish + falafel + humus + 4 içecek"],"price":280,"old":355},{"n":["فطار الاتنين","Monday Breakfast","Petit-déjeuner du lundi","Montags-Frühstück","Pazartesi Kahvaltısı"],"d":["طعمية + حمص + عيش بلدي + شاي بالنعناع","Falafel + hummus + baladi bread + mint tea","Falafel + houmous + pain baladi + thé à la menthe","Falafel + Hummus + Baladi-Brot + Minztee","Falafel + humus + köy ekmeği + nane çayı"],"price":75,"old":95},{"n":["جمعة المشويات","Grill Friday","Vendredi grillades","Grill-Freitag","Izgara Cuması"],"d":["كفتة + شاورما + سلطتين + أرز — يكفي 3 أفراد","Kofta + shawarma + two salads + rice, feeds 3","Kofta + shawarma + deux salades + riz, pour 3 personnes","Kofta + Schawarma + zwei Salate + Reis, für 3 Personen","Köfte + şavurma + iki salata + pilav, 3 kişilik"],"price":320,"old":415}];
+const TESTIMONIALS=[{"q":["المناقيش طعمها زي بتاعة زمان بالظبط، والعجينة بجد بتتعمل قدامك. طلبت توصيل أكتر من مرة وكل مرة بيوصل سخن.","The manakish taste exactly like the old days, and you can watch the dough being made. Ordered delivery more than once, always arrives hot.","Les manakish ont exactement le goût d'antan, et la pâte est vraiment faite devant vous. Commandé en livraison plusieurs fois, toujours livré chaud.","Die Manakish schmecken genau wie früher, und der Teig wird wirklich vor Ihren Augen gemacht. Mehrmals Lieferung bestellt, kam immer heiß an.","Manakish tam eski günlerdeki gibi, hamur gerçekten gözünüzün önünde yapılıyor. Birkaç kez sipariş verdim, her seferinde sıcak geldi."],"name":["محمود س.","Mahmoud S.","Mahmoud S.","Mahmoud S.","Mahmoud S."]},{"q":["الكنافة عندهم من أحلى اللي كُلته في المنصورة. المكان نضيف والتعامل محترم.","Their knafeh is among the best I have had in Mansoura. Clean place, respectful service.","Leur knafeh est l'un des meilleurs que j'ai goûtés à Mansoura. Endroit propre, service respectueux.","Ihr Knafeh gehört zu den besten, die ich in Mansoura gegessen habe. Sauberer Ort, respektvoller Service.","Künefeleri Mansura’da yediklerimin en iyilerinden. Temiz bir mekân, saygılı hizmet."],"name":["منى ع.","Mona A.","Mona A.","Mona A.","Mona A."]},{"q":["جربت بوكس العيلة في تجربة، والكمية كفاية فعلاً وكله طازة. هتكرر تاني الأسبوع الجاي.","Tried the Family Box once; the quantity really is enough and everything is fresh. Ordering again next week.","J'ai essayé la Box Famille une fois ; la quantité suffit vraiment et tout est frais. Je recommande la semaine prochaine.","Habe die Familien-Box einmal probiert; die Menge reicht wirklich und alles ist frisch. Bestelle nächste Woche wieder.","Aile Kutusunu bir kez denedim; miktar gerçekten yeterli ve her şey taze. Gelecek hafta tekrar sipariş vereceğim."],"name":["أحمد ر.","Ahmed R.","Ahmed R.","Ahmed R.","Ahmed R."]}];
+const BRANCHES=[{"name":["فرع الجمهورية","Gameeya Branch","Agence Gameeya","Filiale Gameeya","Gameeya Şubesi"],"addr":["شارع الجمهورية، أمام محطة المترو","Gameeya St., Mansoura","Rue Gameeya, Mansoura","Gameeya-Str., Mansoura","Gameeya Cad., Mansura"],"hours":["يومياً 8:00 ص — 2:00 م","Daily 8:00 AM — 2:00 AM","Tous les jours 8h00 — 2h00","Täglich 8:00 — 2:00 Uhr","Her gün 08:00 — 02:00"],"map":"https://maps.google.com/?q=Mansoura+Gameeya+Street"},{"name":["فرع توريل","Toreel Branch","Agence Toreel","Filiale Toreel","Toreel Şubesi"],"addr":["شارع الترعة، حي توريل","Toreel district, Mansoura","Quartier Toreel, Mansoura","Stadtteil Toreel, Mansoura","Toreel mahallesi, Mansura"],"hours":["يومياً 9:00 ص — 1:00 م","Daily 9:00 AM — 1:00 AM","Tous les jours 9h00 — 1h00","Täglich 9:00 — 1:00 Uhr","Her gün 09:00 — 01:00"],"map":"https://maps.google.com/?q=Mansoura+Toreel"}];
 const GALLERY=['gal-saj.jpg','gal-village.jpg','gal-bread.jpg','gal-knafeh.jpg','gal-shawarma.jpg','gal-oven.jpg'];
 const CREDITS_AR='الصور: استخدمت بتراخيص Creative Commons (CC BY / CC BY-SA) — ';
 const CREDITS_EN='Photos used under Creative Commons licenses (CC BY / CC BY-SA) — ';
@@ -427,31 +425,41 @@ const CREDITS_LIST=[
   ['Daniel Wehner','https://www.flickr.com/photos/33878790@N07/8394247611','CC BY'],
   ['روتانا','https://commons.wikimedia.org/w/index.php?curid=152132269','CC BY']
 ];
-let menu=JSON.parse(localStorage.getItem('mazaq_menu_v2')||'null')||DEFAULT_MENU.slice();
+let menu=JSON.parse(localStorage.getItem('mazaq_menu_v3')||'null')||DEFAULT_MENU.slice();
 let activeCat='bakery';
-let en=false;
-function t(k){const v=T[k];return v[en?1:0]}
+let li=Math.min(4,Math.max(0,+(localStorage.getItem('mazaq_lang')||0)));
+function t(k){return T[k][li]}
 function waIcon(){return '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.7-1.3 1.3-1.8 1.3-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l1-1.2c.2-.3.5-.2.8-.1l2 1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.3z"/></svg>'}
 function orderItem(i){
   const m=menu[i];const name=en?m.en:m.ar;
   const msg=(en?T.orderMsg[1]:T.orderMsg[0])+name;
   window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
 }
-function orderGeneral(){
-  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(en?T.generalMsg[1]:T.generalMsg[0]),'_blank');
-}
+function orderItem(i){const m=menu[i];window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(T.orderMsg[li]+m.n[li]),'_blank')}
+function orderGeneral(){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(T.generalMsg[li]),'_blank')}
 function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function toggleLang(){
-  en=!en;
-  document.documentElement.lang=en?'en':'ar';
-  document.documentElement.dir=en?'ltr':'rtl';
-  document.getElementById('langBtn').textContent=en?'ع':'EN';
+function setLang(i){
+  li=i;localStorage.setItem('mazaq_lang',i);
+  document.documentElement.lang=LANGS[i][0];
+  document.documentElement.dir=i===0?'rtl':'ltr';
+  document.getElementById('langSel').value=i;
   renderAll();
 }
 function renderNav(){
-  document.getElementById('navLinks').innerHTML=T.nav.map(n=>'<a href="#'+n[0]+'">'+(en?n[2]:n[1])+'</a>').join('');
+  document.getElementById('navLinks').innerHTML=NAV.map(n=>'<a href="#'+n[0]+'">'+n[li+1]+'</a>').join('');
   document.getElementById('navCta').textContent=t('cta');
-  document.getElementById('footLinks').innerHTML=T.nav.map(n=>'<a href="#'+n[0]+'">'+(en?n[2]:n[1])+'</a>').join('');
+  document.getElementById('footLinks').innerHTML=NAV.map(n=>'<a href="#'+n[0]+'">'+n[li+1]+'</a>').join('');
+}
+function renderDock(){
+  document.getElementById('dockLinks').innerHTML=['menu','offers','gallery','branches'].map(id=>{
+    const n=NAV.find(x=>x[0]===id);return '<a href="#'+id+'" data-sec="'+id+'">'+n[li+1]+'</a>';
+  }).join('');
+  updateSpy();
+}
+function updateSpy(){
+  let cur='';
+  ['menu','offers','gallery','branches'].forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id});
+  document.querySelectorAll('#dockLinks a').forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
 }
 function renderHero(){
   document.getElementById('heroBadge').textContent=t('heroBadge');
@@ -459,20 +467,20 @@ function renderHero(){
   document.getElementById('heroSub').textContent=t('heroSub');
   document.getElementById('heroCta1').textContent=t('heroCta1');
   document.getElementById('heroCta2').textContent=t('heroCta2');
-  document.getElementById('heroMeta').innerHTML=T.heroMeta.map((m,i)=>
-    i===0?'<div><span class="stars">★★★★★</span><b>'+m[0]+'</b><span>'+(en?m[2]:m[1])+'</span></div>'
-         :'<div><b>'+m[0]+'</b><span>'+(en?m[2]:m[1])+'</span></div>').join('');
+  document.getElementById('heroMeta').innerHTML=HEROMETA.map((m,i)=>
+    i===0?'<div><span class="stars">★★★★★</span><b>'+m[0]+'</b><span>'+m[li+1]+'</span></div>'
+         :'<div><b>'+m[0]+'</b><span>'+m[li+1]+'</span></div>').join('');
 }
 function renderOffers(){
   document.getElementById('offersEyebrow').textContent=t('offersEyebrow');
   document.getElementById('offersTitle').textContent=t('offersTitle');
   document.getElementById('offersSub').textContent=t('offersSub');
   document.getElementById('offerGrid').innerHTML=OFFERS.map(o=>
-    '<div class="offer-card"><span class="offer-badge">'+t('offerTag')+'</span><h3>'+(en?o.en:o.ar)+'</h3><p>'+(en?o.desc_en:o.desc_ar)+'</p><div class="offer-price"><b>'+o.price+' '+t('egp')+'</b><s>'+o.old+' '+t('egp')+'</s></div></div>').join('');
+    '<div class="offer-card"><span class="offer-badge">'+t('offerTag')+'</span><h3>'+o.n[li]+'</h3><p>'+o.d[li]+'</p><div class="offer-price"><b>'+o.price+' '+t('egp')+'</b><s>'+o.old+' '+t('egp')+'</s></div></div>').join('');
 }
 function renderTabs(){
   document.getElementById('tabs').innerHTML=CATS.map(c=>
-    '<button class="tab'+(c.id===activeCat?' active':'')+'" onclick="setCat(\''+c.id+'\')">'+(en?c.en:c.ar)+'</button>').join('');
+    '<button class="tab'+(c.id===activeCat?' active':'')+'" onclick="setCat(\''+c.id+'\')">'+c.n[li]+'</button>').join('');
 }
 function setCat(id){activeCat=id;renderTabs();renderMenu()}
 function renderMenu(){
@@ -482,7 +490,7 @@ function renderMenu(){
   document.getElementById('adminLink').textContent=t('adminLink');
   const grid=document.getElementById('menuGrid');
   grid.innerHTML=menu.map((m,i)=>m.cat!==activeCat?'':
-    '<div class="dish"><img class="dish-img" src="'+m.img+'" alt="'+(en?m.en:m.ar)+'" loading="lazy"><div class="dish-body"><h3>'+(en?m.en:m.ar)+'</h3><p>'+(en?m.desc_en:m.desc_ar)+'</p><div class="dish-foot"><span class="price">'+m.price+' <small>'+t('egp')+'</small></span><button class="wa-order" onclick="orderItem('+i+')">'+waIcon()+t('orderBtn')+'</button></div></div></div>').join('');
+    '<div class="dish"><img class="dish-img" src="'+m.img+'" alt="'+m.n[li]+'" loading="lazy"><div class="dish-body"><h3>'+m.n[li]+'</h3><p>'+m.d[li]+'</p><div class="dish-foot"><span class="price">'+m.price+' <small>'+t('egp')+'</small></span><button class="wa-order" onclick="orderItem('+i+')">'+waIcon()+t('orderBtn')+'</button></div></div></div>').join('');
 }
 function renderGallery(){
   document.getElementById('galEyebrow').textContent=t('galEyebrow');
@@ -495,14 +503,24 @@ function renderTesti(){
   document.getElementById('testiTitle').textContent=t('testiTitle');
   document.getElementById('testiSub').textContent=t('testiSub');
   document.getElementById('testiGrid').innerHTML=TESTIMONIALS.map(x=>
-    '<div class="testi"><span class="q">”</span><p>'+(en?x.en:x.ar)+'</p><div class="testi-who"><span class="testi-ava">'+(en?x.name_en[0]:x.name_ar[0])+'</span><div><b>'+(en?x.name_en:x.name_ar)+'</b><span class="stars">★★★★★</span></div></div><span class="testi-chip">'+t('sampleChip')+'</span></div>').join('');
+    '<div class="testi"><span class="q">”</span><p>'+x.q[li]+'</p><div class="testi-who"><span class="testi-ava">'+x.name[li][0]+'</span><div><b>'+x.name[li]+'</b><span class="stars">★★★★★</span></div></div><span class="testi-chip">'+t('sampleChip')+'</span></div>').join('');
 }
 function renderBranches(){
   document.getElementById('branchEyebrow').textContent=t('branchEyebrow');
   document.getElementById('branchTitle').textContent=t('branchTitle');
   document.getElementById('branchSub').textContent=t('branchSub');
   document.getElementById('branchGrid').innerHTML=BRANCHES.map(b=>
-    '<div class="branch"><h3>'+(en?b.name_en:b.name_ar)+'</h3><div class="branch-row"><b>'+(en?'Address':'العنوان')+'</b><span>'+(en?b.addr_en:b.addr_ar)+'</span></div><div class="branch-row"><b>'+(en?'Hours':'المواعيد')+'</b><span>'+(en?b.hours_en:b.hours_ar)+'</span></div><div class="branch-row"><b>'+(en?'Delivery':'التوصيل')+'</b><span>'+(en?'Within 45 min inside Mansoura':'توصيل داخل المنصورة خلال 45 دقيقة')+'</span></div><a class="map-link" href="'+b.map+'" target="_blank" rel="noopener">'+t('mapLink')+' ←</a></div>').join('');
+    '<div class="branch"><h3>'+b.name[li]+'</h3><div class="branch-row"><b>'+t('lblAddress')+'</b><span>'+b.addr[li]+'</span></div><div class="branch-row"><b>'+t('lblHours')+'</b><span>'+b.hours[li]+'</span></div><div class="branch-row"><b>'+t('lblDelivery')+'</b><span>'+t('deliveryText')+'</span></div><a class="map-link" href="'+b.map+'" target="_blank" rel="noopener">'+t('mapLink')+' ←</a></div>').join('');
+}
+function renderMap(){
+  document.getElementById('mapTitle').textContent=t('mapTitle');
+  document.getElementById('mapAddr').textContent=t('mapAddr');
+  document.getElementById('mapNote').textContent=t('mapNote');
+  const db=document.getElementById('dirBtn');
+  db.textContent=t('dirBtn');
+  db.href='https://www.google.com/maps/dir/?api=1&destination=Mansoura,+Egypt';
+  const f=document.getElementById('mapIframe');
+  if(!f.src)f.src='https://www.google.com/maps?q=Mansoura,+Egypt&z=13&output=embed';
 }
 function renderAbout(){
   document.getElementById('aboutEyebrow').textContent=t('aboutEyebrow');
@@ -521,7 +539,7 @@ function renderFooter(){
   document.getElementById('footHours').textContent=t('footHours');
   document.getElementById('copyright').textContent=t('copyright');
   document.getElementById('footMade').textContent=t('footMade');
-  document.getElementById('credits').innerHTML=(en?CREDITS_EN:CREDITS_AR)+CREDITS_LIST.map(c=>'<a href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a> ('+c[2]+')').join('، ');
+  document.getElementById('credits').innerHTML=(li===0?CREDITS_AR:CREDITS_EN)+CREDITS_LIST.map(c=>'<a href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a> ('+c[2]+')').join(li===0?'، ':' · ');
 }
 function renderAdmin(){
   document.getElementById('adminTitle').textContent=t('adminTitle');
@@ -529,12 +547,12 @@ function renderAdmin(){
   document.getElementById('addBtn').textContent=t('addBtn');
   document.getElementById('resetBtn').textContent=t('resetBtn');
   const sel=document.getElementById('newCat');
-  sel.innerHTML=CATS.map(c=>'<option value="'+c.id+'">'+(en?c.en:c.ar)+'</option>').join('');
+  sel.innerHTML=CATS.map(c=>'<option value="'+c.id+'">'+c.n[li]+'</option>').join('');
   const l=document.getElementById('adminList');
   l.innerHTML=menu.map((m,i)=>
-    '<div class="admin-row"><input value="'+m.ar.replace(/"/g,'&quot;')+'" onchange="editItem('+i+',\'ar\',this.value)"><input value="'+m.en.replace(/"/g,'&quot;')+'" onchange="editItem('+i+',\'en\',this.value)"><input value="'+m.price+'" type="number" onchange="editItem('+i+',\'price\',+this.value)"><span style="font-size:.75rem;color:var(--ink2)">'+CATS.find(c=>c.id===m.cat)[en?'en':'ar']+'</span><button class="del-btn" onclick="delItem('+i+')">حذف</button></div>').join('');
+    '<div class="admin-row"><input value="'+m.n[0].replace(/"/g,'&quot;')+'" onchange="editItem('+i+',0,this.value)"><input value="'+m.n[1].replace(/"/g,'&quot;')+'" onchange="editItem('+i+',1,this.value)"><input value="'+m.price+'" type="number" onchange="editItem('+i+',\'price\',+this.value)"><span style="font-size:.75rem;color:var(--ink2)">'+CATS.find(c=>c.id===m.cat).n[li]+'</span><button class="del-btn" onclick="delItem('+i+')">✕</button></div>').join('');
 }
-function editItem(i,f,v){menu[i][f]=v;save()}
+function editItem(i,f,v){if(f==='price')menu[i].price=v;else menu[i].n[f]=v;save()}
 function delItem(i){menu.splice(i,1);save()}
 function addItem(){
   const ar=document.getElementById('newNameAr').value.trim();
@@ -542,11 +560,11 @@ function addItem(){
   const p=+document.getElementById('newPrice').value;
   const c=document.getElementById('newCat').value;
   if(!ar||!enN||!p)return;
-  menu.push({cat:c,img:'hero.jpg',ar:ar,en:enN,desc_ar:'',desc_en:'',price:p});save();
+  menu.push({cat:c,img:'hero.jpg',n:[ar,enN,enN,enN,enN],d:['','','','',''],price:p});save();
   document.getElementById('newNameAr').value='';document.getElementById('newNameEn').value='';document.getElementById('newPrice').value='';
 }
 function resetMenu(){menu=DEFAULT_MENU.slice();save()}
-function save(){localStorage.setItem('mazaq_menu_v2',JSON.stringify(menu));renderTabs();renderMenu();renderAdmin()}
+function save(){localStorage.setItem('mazaq_menu_v3',JSON.stringify(menu));renderTabs();renderMenu();renderAdmin()}
 function renderContact(){
   document.getElementById('contactEyebrow').textContent=t('contactEyebrow');
   document.getElementById('contactTitle').textContent=t('contactTitle');
@@ -567,9 +585,47 @@ function renderContact(){
     {k:'tt',cls:'soc-tt',ar:'تيك توك',en:'TikTok',sub:'@mazaq.demo',href:'https://tiktok.com/@mazaq.demo'}
   ];
   document.getElementById('socialRow').innerHTML=items.map(s=>
-    '<a class="social-btn" href="'+s.href+'" target="_blank" rel="noopener"><span class="soc-ic '+s.cls+'">'+ic[s.k]+'</span>'+(en?s.en:s.ar)+'<small>'+s.sub+'</small></a>').join('');
+    '<a class="social-btn" href="'+s.href+'" target="_blank" rel="noopener"><span class="soc-ic '+s.cls+'">'+ic[s.k]+'</span>'+(li===0?s.ar:s.en)+'<small>'+s.sub+'</small></a>').join('');
 }
-function renderAll(){renderNav();renderHero();renderOffers();renderTabs();renderMenu();renderGallery();renderTesti();renderBranches();renderContact();renderAbout();renderFooter();renderAdmin()}
+
+/* motion: reveal on scroll, hero parallax, scroll-spy */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    setTimeout(()=>{e.target.style.transitionDelay='0ms'},850);}
+}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+function observeReveals(){
+  const sel='#offers .offer-card,#menuGrid .dish,#galGrid img,#testiGrid .testi,#branchGrid .branch,#socialRow .social-btn,.eyebrow,section h2,.sec-sub,.about-grid,.map-box,.admin';
+  document.querySelectorAll(sel).forEach((el,idx)=>{
+    if(!el.classList.contains('reveal')){
+      el.classList.add('reveal');
+      el.style.transitionDelay=((idx%4)*70)+'ms';
+      io.observe(el);
+    }
+  });
+}
+const heroInner=document.querySelector('.hero .wrap');
+let tickPending=false;
+window.addEventListener('scroll',()=>{
+  if(tickPending)return;tickPending=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    if(y<window.innerHeight&&heroInner){
+      heroInner.style.transform='translateY('+(y*.14)+'px)';
+      heroInner.style.opacity=Math.max(.3,1-y/(window.innerHeight*.85));
+    }
+    updateSpy();tickPending=false;
+  });
+},{passive:true});
+
+function renderAll(){
+  renderNav();renderDock();renderHero();renderOffers();renderTabs();renderMenu();
+  renderGallery();renderTesti();renderBranches();renderMap();renderContact();
+  renderAbout();renderFooter();renderAdmin();
+  observeReveals();
+}
+document.getElementById('langSel').value=li;
+document.documentElement.lang=LANGS[li][0];
+document.documentElement.dir=li===0?'rtl':'ltr';
 renderAll();
 </script>
 </body>
