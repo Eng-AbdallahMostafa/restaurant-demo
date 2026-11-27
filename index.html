@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مذاق | مطعم شرقي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF5EB; --sand:#F1E7D3; --espresso:#2B2118; --coffee:#4A382A;
+  --saffron:#D9A441; --saffron-deep:#B97F1F; --terra:#B4532A; --sage:#5C7351;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--espresso);font-family:'Almarai','Inter',sans-serif;line-height:1.7;overflow-x:hidden}
+[lang-en]{display:none}
+body.en [lang-en]{display:inline}
+body.en [lang-ar]{display:none}
+body.en{font-family:'Inter','Almarai',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(250,245,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e7dcc4}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:'Aref Ruqaa','Fraunces',serif;font-size:1.7rem;font-weight:700;color:var(--espresso);text-decoration:none}
+.brand em{color:var(--terra);font-style:normal}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--coffee);text-decoration:none;font-weight:700;font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:var(--terra)}
+.lang-toggle{border:2px solid var(--espresso);background:transparent;color:var(--espresso);font-family:inherit;font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:99px;cursor:pointer;letter-spacing:.5px}
+.lang-toggle:hover{background:var(--espresso);color:var(--cream)}
+@media(max-width:720px){.nav-links a:not(.lang-toggle){display:none}}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:96px 0 80px;text-align:center;background:
+  radial-gradient(circle at 85% 15%, rgba(217,164,65,.14), transparent 40%),
+  radial-gradient(circle at 10% 85%, rgba(180,83,42,.10), transparent 45%);}
+.demo-pill{display:inline-block;background:var(--sage);color:#fff;font-size:.78rem;font-weight:700;padding:6px 16px;border-radius:99px;margin-bottom:26px;letter-spacing:.4px}
+.hero h1{font-family:'Aref Ruqaa','Fraunces',serif;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.25;font-weight:700}
+.hero h1 span{color:var(--terra)}
+.hero p{max-width:560px;margin:22px auto 0;color:var(--coffee);font-size:1.08rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:99px;font-weight:800;font-size:.98rem;text-decoration:none;transition:transform .15s, box-shadow .15s;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--terra);color:#fff;box-shadow:0 8px 20px rgba(180,83,42,.28)}
+.btn-ghost{border:2px solid var(--espresso);color:var(--espresso)}
+.stars{display:flex;justify-content:center;gap:18px;margin:54px auto 0;opacity:.9}
+.stars svg{width:26px;height:26px;fill:var(--saffron)}
+/* ---------- sections ---------- */
+section{padding:78px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-kicker{color:var(--saffron-deep);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase}
+.sec-title{font-family:'Aref Ruqaa','Fraunces',serif;font-size:clamp(1.9rem,4.5vw,2.7rem);margin-top:6px}
+/* ---------- menu ---------- */
+#menu{background:var(--sand)}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.tab{background:transparent;border:2px solid transparent;color:var(--coffee);font-family:inherit;font-weight:800;font-size:.92rem;padding:10px 22px;border-radius:99px;cursor:pointer;transition:all .2s}
+.tab.active{background:var(--espresso);color:var(--cream)}
+.tab:not(.active):hover{border-color:var(--coffee)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid #eadfc8;box-shadow:0 2px 10px rgba(43,33,24,.05);display:flex;flex-direction:column;gap:10px;transition:transform .2s, box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(43,33,24,.10)}
+.card .dish{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card h3{font-size:1.12rem;font-weight:800}
+.card .icon{width:44px;height:44px;flex:none;border-radius:12px;background:var(--sand);display:grid;place-items:center}
+.card .icon svg{width:24px;height:24px;stroke:var(--terra);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--coffee);font-size:.9rem;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.price{font-family:'Fraunces','Almarai',serif;font-weight:700;font-size:1.25rem;color:var(--saffron-deep)}
+.price small{font-size:.72rem;color:var(--coffee);font-family:'Almarai',sans-serif}
+.wa-btn{display:inline-flex;align-items:center;gap:7px;background:#1FA855;color:#fff;text-decoration:none;font-weight:800;font-size:.8rem;padding:9px 16px;border-radius:99px;transition:background .2s}
+.wa-btn:hover{background:#178A44}
+.wa-btn svg{width:15px;height:15px;fill:#fff}
+/* ---------- branches ---------- */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.branch{background:#fff;border:1px solid #eadfc8;border-radius:var(--radius);padding:28px;box-shadow:0 2px 10px rgba(43,33,24,.05)}
+.branch h3{font-size:1.2rem;font-weight:800;margin-bottom:12px}
+.branch .row{display:flex;gap:10px;align-items:flex-start;color:var(--coffee);font-size:.94rem;margin-bottom:9px}
+.branch .row svg{width:17px;height:17px;flex:none;margin-top:4px;stroke:var(--saffron-deep);fill:none;stroke-width:2;stroke-linecap:round}
+.branch .map-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:var(--terra);font-weight:800;font-size:.9rem;text-decoration:none;border-bottom:2px solid var(--saffron)}
+/* ---------- about ---------- */
+#about .about-box{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media(max-width:820px){#about .about-box{grid-template-columns:1fr}}
+.about-art{aspect-ratio:1;border-radius:26px;background:
+  linear-gradient(135deg,var(--terra),var(--saffron));
+  display:grid;place-items:center;position:relative;overflow:hidden}
+.about-art svg{width:62%;height:62%;opacity:.92}
+#about h2{font-family:'Aref Ruqaa','Fraunces',serif;font-size:2rem;margin-bottom:16px}
+#about p{color:var(--coffee);margin-bottom:12px}
+.stats{display:flex;gap:34px;margin-top:22px}
+.stats b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--terra)}
+.stats span{font-size:.85rem;color:var(--coffee)}
+/* ---------- admin ---------- */
+.admin-toggle{display:block;margin:10px auto 0;background:none;border:none;color:#b7a88f;font-size:.78rem;cursor:pointer;font-family:inherit;text-decoration:underline}
+#admin{display:none;background:var(--espresso);color:var(--cream);padding:44px 0}
+#admin.open{display:block}
+#admin h3{font-family:'Fraunces','Almarai',serif;margin-bottom:18px;color:var(--saffron)}
+.admin-row{display:grid;grid-template-columns:1.4fr 1.4fr .7fr .7fr auto;gap:8px;margin-bottom:8px}
+@media(max-width:720px){.admin-row{grid-template-columns:1fr 1fr}}
+#admin input{background:#3d2f23;border:1px solid #5a4736;color:var(--cream);border-radius:9px;padding:9px 12px;font-family:inherit;font-size:.85rem}
+#admin .add-btn{background:var(--saffron);color:var(--espresso);border:none;border-radius:9px;font-weight:800;padding:9px 18px;cursor:pointer;font-family:inherit}
+#admin .note{font-size:.75rem;color:#a8977f;margin-top:10px}
+#admin .reset-btn{background:none;border:1px solid #5a4736;color:#a8977f;border-radius:9px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:.78rem;margin-inline-start:8px}
+/* ---------- footer ---------- */
+footer{background:var(--espresso);color:#cbbda8;padding:44px 0 30px;text-align:center}
+footer .brand{color:var(--cream);font-size:1.5rem}
+footer p{font-size:.85rem;margin-top:10px}
+footer .demo-note{margin-top:18px;font-size:.75rem;color:#8d7f68}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span lang-ar>مَذاق<em>.</em></span><span lang-en>Mazaq<em>.</em></span></a>
+    <nav class="nav-links">
+      <a href="#menu"><span lang-ar>المنيو</span><span lang-en>Menu</span></a>
+      <a href="#branches"><span lang-ar>الفروع</span><span lang-en>Branches</span></a>
+      <a href="#about"><span lang-ar>من نحن</span><span lang-en>About</span></a>
+      <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="demo-pill" lang-ar>مشروع تجريبي لعرض الأعمال</span>
+    <span class="demo-pill" lang-en>Sample demo project</span>
+    <h1><span lang-ar>أكل شرقي أصيل،<br>على <span>أصوله</span></span><span lang-en>Authentic oriental food,<br>done <span>right</span></span></h1>
+    <p><span lang-ar>من أول المناقيش الصبح لآخر الشاي بالنعناع بالليل. كل حاجة بتتعمل طازة يومياً في فرننا، وتوصلك لحد البيت بزرار واحد.</span><span lang-en>From morning manakish to late-night mint tea. Everything is made fresh daily in our oven and reaches your door with one tap.</span></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#menu"><span lang-ar>شوف المنيو</span><span lang-en>See the menu</span></a>
+      <a class="btn btn-ghost" href="#branches"><span lang-ar>أقرب فرع ليك</span><span lang-en>Nearest branch</span></a>
+    </div>
+    <div class="stars">
+      <svg viewBox="0 0 24 24"><path d="M12 1l2.6 6.9L22 9.3l-5.4 4.9 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.3l7.4-1.4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 1l2.6 6.9L22 9.3l-5.4 4.9 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.3l7.4-1.4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 1l2.6 6.9L22 9.3l-5.4 4.9 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.3l7.4-1.4z"/></svg>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" lang-ar>المنيو</div>
+      <div class="sec-kicker" lang-en>THE MENU</div>
+      <h2 class="sec-title" lang-ar>إيه اللي نفسك فيه النهاردة؟</h2>
+      <h2 class="sec-title" lang-en>What are you craving today?</h2>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="menuGrid"></div>
+    <button class="admin-toggle" onclick="document.getElementById('admin').classList.toggle('open')" lang-ar>إدارة المنيو (تجريبي)</button>
+    <button class="admin-toggle" onclick="document.getElementById('admin').classList.toggle('open')" lang-en>Manage menu (demo)</button>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="wrap">
+    <h3><span lang-ar>تعديل المنيو</span><span lang-en>Edit menu</span></h3>
+    <div id="adminList"></div>
+    <div class="admin-row">
+      <input id="newNameAr" placeholder="اسم الصنف (عربي)">
+      <input id="newNameEn" placeholder="Item name (EN)">
+      <input id="newPrice" type="number" placeholder="السعر">
+      <select id="newCat" style="background:#3d2f23;border:1px solid #5a4736;color:var(--cream);border-radius:9px;padding:9px;font-family:inherit"></select>
+      <button class="add-btn" onclick="addItem()"><span lang-ar>إضافة</span><span lang-en>Add</span></button>
+    </div>
+    <button class="reset-btn" onclick="resetMenu()"><span lang-ar>استعادة المنيو الأصلي</span><span lang-en>Reset to original menu</span></button>
+    <p class="note" lang-ar>التعديلات بتتحفظ على جهازك بس (localStorage) — في النسخة النهائية بتتحفظ على السيرفر.</p>
+    <p class="note" lang-en>Edits are saved on this device only (localStorage) - in the production version they are stored on the server.</p>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" lang-ar>الفروع</div>
+      <div class="sec-kicker" lang-en>BRANCHES</div>
+      <h2 class="sec-title" lang-ar>قريبين منك فين ما كنت</h2>
+      <h2 class="sec-title" lang-en>Close to you, wherever you are</h2>
+    </div>
+    <div class="branch-grid">
+      <div class="branch">
+        <h3 lang-ar>فرع المنصورة - الجمهورية</h3><h3 lang-en>Mansoura - Gomhoreya branch</h3>
+        <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span lang-ar>شارع الجمهورية، أمام محطة القطار، المنصورة</span><span lang-en>Gomhoreya St., in front of the train station, Mansoura</span></div>
+        <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span lang-ar>يومياً من 8 صباحاً لـ 12 منتصف الليل</span><span lang-en>Daily, 8 AM to midnight</span></div>
+        <div class="row"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.6 2.9.7a2 2 0 011.6 2z"/></svg><span dir="ltr">+20 100 000 0000</span></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Mansoura+Gomhoreya+street" target="_blank" rel="noopener"><span lang-ar>افتح في خرائط جوجل ←</span><span lang-en>Open in Google Maps &rarr;</span></a>
+      </div>
+      <div class="branch">
+        <h3 lang-ar>فرع القاهرة - مدينة نصر</h3><h3 lang-en>Cairo - Nasr City branch</h3>
+        <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span lang-ar>شارع عباس العقاد، بجوار سيتي ستارز، مدينة نصر</span><span lang-en>Abbas El Akkad St., near City Stars, Nasr City</span></div>
+        <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span lang-ar>يومياً من 9 صباحاً لـ 1 بعد منتصف الليل</span><span lang-en>Daily, 9 AM to 1 AM</span></div>
+        <div class="row"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.6 2.9.7a2 2 0 011.6 2z"/></svg><span dir="ltr">+20 111 000 0000</span></div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Abbas+El+Akkad+Nasr+City" target="_blank" rel="noopener"><span lang-ar>افتح في خرائط جوجل ←</span><span lang-en>Open in Google Maps &rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--sand)">
+  <div class="wrap about-box">
+    <div class="about-art">
+      <svg viewBox="0 0 100 100"><g fill="none" stroke="#FAF5EB" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="24" stroke-dasharray="4 6"/><path d="M50 30v40M30 50h40M36 36l28 28M64 36L36 64"/></g></svg>
+    </div>
+    <div>
+      <div class="sec-kicker" lang-ar>حكايتنا</div><div class="sec-kicker" lang-en>OUR STORY</div>
+      <h2><span lang-ar>فرن واحد ووصفة عيلة</span><span lang-en>One oven and a family recipe</span></h2>
+      <p lang-ar>بدأنا بفرن صغير ووصفة عجينة ورثناها من الجدة، ولسه متمسكين بنفس الطريقة: دقيق بلدي، زيت زيتون بكر، ووقت كفاية للعجينة تختمر على مهلها.</p>
+      <p lang-en>We started with one small oven and a dough recipe passed down from our grandmother, and we still do it the same way: local flour, virgin olive oil, and enough time for the dough to rise slowly.</p>
+      <p lang-ar>كل صنف في المنيو بيتجرب ويتقيم كل أسبوع، ولو حاجة مش في المستوى بتتوقف لحد ما ترجع أحسن من الأول.</p>
+      <p lang-en>Every item on the menu is tasted and reviewed weekly, and anything below standard is paused until it comes back better than before.</p>
+      <div class="stats">
+        <div><b>+40</b><span lang-ar>صنف في المنيو</span><span lang-en>menu items</span></div>
+        <div><b>12</b><span lang-ar>سنة خبرة</span><span lang-en>years of experience</span></div>
+        <div><b>2</b><span lang-ar>فروع</span><span lang-en>branches</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span lang-ar>مَذاق<em style="color:var(--saffron)">.</em></span><span lang-en>Mazaq<em style="color:var(--saffron)">.</em></span></div>
+    <p><span lang-ar>من قلب الفرن لباب البيت.</span><span lang-en>From our oven to your door.</span></p>
+    <p class="demo-note" lang-ar>موقع تجريبي تم تنفيذه كنموذج لعرض الأعمال — الأرقام والعناوين للتوضيح فقط.</p>
+    <p class="demo-note" lang-en>Demo website built as a portfolio sample - phone numbers and addresses are placeholders.</p>
+  </div>
+</footer>
+
+<script>
+const WA_NUMBER='201000000000';
+const CATS=[{id:'bakery',ar:'مناقيش ومخبوزات',en:'Bakery'},{id:'grill',ar:'مشويات',en:'Grills'},{id:'sweet',ar:'حلويات شرقية',en:'Oriental sweets'},{id:'drinks',ar:'مشروبات',en:'Drinks'}];
+const DEFAULT_MENU=[
+ {cat:'bakery',ar:'مناقيش زعتر بلدي',en:"Za'atar manousheh",desc_ar:'عجينة فرن على الصاج، زعتر وزيت زيتون بكر',desc_en:'Saj-baked dough, zaatar and virgin olive oil',price:35},
+ {cat:'bakery',ar:'مناقيش جبنة عكاوي',en:'Akkawi cheese manousheh',desc_ar:'جبنة عكاوي ذايبة على عجينة طازة',desc_en:'Melted Akkawi cheese on fresh dough',price:55},
+ {cat:'bakery',ar:'فطيرة مشلتت بالسمنة البلدي',en:'Feteer meshaltet',desc_ar:'فطير مشلتت بالسمنة البلدي، مع عسل أو جبنة قديمة',desc_en:'Layered feteer with ghee, served with honey or aged cheese',price:70},
+ {cat:'grill',ar:'كفتة بلدي على الفحم',en:'Charcoal kofta',desc_ar:'ربع كيلو كفتة ضاني متبلة، مع أرز وسلطة',desc_en:'250g seasoned lamb kofta with rice and salad',price:160},
+ {cat:'grill',ar:'شيش طاووق متبل',en:'Shish tawook',desc_ar:'مكعبات فراخ متبلة في اللبن والثوم، على الفحم',desc_en:'Chicken cubes marinated in yogurt and garlic, charcoal-grilled',price:145},
+ {cat:'grill',ar:'ريش ضاني',en:'Lamb chops',desc_ar:'ريش ضاني متبلة بالأعشاب، تقدم مع بطاطس فرن',desc_en:'Herb-marinated lamb chops with oven potatoes',price:220},
+ {cat:'sweet',ar:'كنافة بالمكسرات',en:'Kunafa with nuts',desc_ar:'كنافة ناعمة محشية بندق وفستق، شربات زعفران',desc_en:'Fine kunafa stuffed with hazelnut and pistachio, saffron syrup',price:65},
+ {cat:'sweet',ar:'أم علي بالقشطة',en:'Om Ali',desc_ar:'طبقات فطير بالحليب والقشطة والمكسرات، تقدم سخنة',desc_en:'Feteer layers with milk, cream and nuts, served hot',price:50},
+ {cat:'drinks',ar:'شاي مغربي بالنعناع',en:'Moroccan mint tea',desc_ar:'شاي أخضر بالنعناع الطازة، يقدم في براد تقليدي',desc_en:'Green tea with fresh mint in a traditional pot',price:30},
+ {cat:'drinks',ar:'قهوة تركي على الرمل',en:'Sand-brewed Turkish coffee',desc_ar:'قهوة تركي بتتجهز على الرمل السخن زي زمان',desc_en:'Turkish coffee brewed on hot sand, the old way',price:25}
+];
+const ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M5 6c2-2 5-3 7-3s5 1 7 3M9 13h6M12 10v6"/></svg>';
+const WA_ICON='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-2.5-.8-4.9-2.9-6.2-5.2-.3-.6-.5-1.3-.3-1.9.2-.6.8-1.4 1.4-1.5.4-.1.8 0 1 .4l1 1.6c.2.3.1.7-.1.9l-.6.7c.6 1.2 1.7 2.3 2.9 2.9l.7-.6c.2-.2.6-.3.9-.1l1.6 1c.3.2.5.5.4.5z"/></svg>';
+let menu=JSON.parse(localStorage.getItem('mazaq_menu')||'null')||DEFAULT_MENU.slice();
+let activeCat='bakery';
+let en=false;
+function toggleLang(){en=!en;document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.getElementById('langBtn').textContent=en?'ع':'EN';renderAll();}
+function renderTabs(){
+ const t=document.getElementById('tabs');
+ t.innerHTML=CATS.map(c=>`<button class="tab ${c.id===activeCat?'active':''}" onclick="activeCat='${c.id}';renderAll()">${en?c.en:c.ar}</button>`).join('');
+ const s=document.getElementById('newCat');
+ if(s)s.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.ar}</option>`).join('');
+}
+function renderMenu(){
+ const g=document.getElementById('menuGrid');
+ const items=menu.filter(m=>m.cat===activeCat);
+ g.innerHTML=items.map(m=>{
+  const name=en?m.en:m.ar, desc=en?(m.desc_en||''):(m.desc_ar||'');
+  const msg=encodeURIComponent(en?`Hello, I'd like to order: ${m.en} (${m.price} EGP)`:`أهلاً، حابب أطلب: ${m.ar} (${m.price} جنيه)`);
+  return `<div class="card">
+    <div class="dish"><div><h3>${name}</h3></div><div class="icon">${ICON}</div></div>
+    <p>${desc}</p>
+    <div class="foot"><span class="price">${m.price} <small>${en?'EGP':'جنيه'}</small></span>
+    <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${msg}">${WA_ICON}<span>${en?'Order on WhatsApp':'اطلب واتساب'}</span></a></div>
+  </div>`}).join('');
+}
+function renderAdmin(){
+ const l=document.getElementById('adminList');
+ l.innerHTML=menu.map((m,i)=>`<div class="admin-row">
+   <input value="${m.ar.replace(/"/g,'&quot;')}" onchange="editItem(${i},'ar',this.value)">
+   <input value="${m.price}" type="number" onchange="editItem(${i},'price',+this.value)">
+   <span style="align-self:center;font-size:.8rem;color:#a8977f">${CATS.find(c=>c.id===m.cat).ar}</span>
+   <span></span>
+   <button class="add-btn" style="background:var(--terra);color:#fff" onclick="delItem(${i})">حذف</button>
+ </div>`).join('');
+}
+function editItem(i,f,v){menu[i][f]=v;save();}
+function delItem(i){menu.splice(i,1);save();}
+function addItem(){
+ const ar=document.getElementById('newNameAr').value.trim();
+ const enN=document.getElementById('newNameEn').value.trim();
+ const p=+document.getElementById('newPrice').value;
+ const c=document.getElementById('newCat').value;
+ if(!ar||!p)return;
+ menu.push({cat:c,ar,en:enN||ar,desc_ar:'',desc_en:'',price:p});save();
+ document.getElementById('newNameAr').value='';document.getElementById('newNameEn').value='';document.getElementById('newPrice').value='';
+}
+function resetMenu(){menu=DEFAULT_MENU.slice();save();}
+function save(){localStorage.setItem('mazaq_menu',JSON.stringify(menu));renderAll();}
+function renderAll(){renderTabs();renderMenu();renderAdmin();}
+renderAll();
+</script>
+</body>
+</html>
